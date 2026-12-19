@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Valentine Onyenwe, Full-Stack Software Engineer.">
+  <title>Valentine Onyenwe | Software Engineer</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #edf1f6;
+      --surface: #ffffff;
+      --text: #18243a;
+      --muted: #506079;
+      --line: #d9e1ec;
+      --accent: #3159ad;
+      --badge: #eaf0ff;
+      --button: #3159ad;
+      --button-text: #ffffff;
+      --shadow: 0 24px 70px #263b5c19, 0 3px 12px #263b5c0a;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #101725;
+      --surface: #1b2638;
+      --text: #f0f4fc;
+      --muted: #b6c3d9;
+      --line: #35445b;
+      --accent: #adc7ff;
+      --badge: #293c5e;
+      --button: #adc7ff;
+      --button-text: #15243d;
+      --shadow: 0 24px 70px #00000040, 0 3px 12px #00000020;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: clamp(16px, 4vw, 48px);
+      display: grid;
+      place-items: center;
+      background: var(--page);
+      color: var(--text);
+      font-family: "Times New Roman", Times, serif;
+      line-height: 1.55;
+      transition: background-color 200ms ease, color 200ms ease;
+    }
+    .profile {
+      width: min(100%, 820px);
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      transition: background-color 200ms ease, border-color 200ms ease;
+    }
+    .banner {
+      height: 112px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(115deg, #162843, #284c83 60%, #426e9c);
+    }
+    .banner::before, .banner::after {
+      content: "";
+      position: absolute;
+      width: 360px;
+      height: 360px;
+      border: 1px solid #ffffff30;
+      border-radius: 50%;
+      right: -50px;
+      top: -225px;
+    }
+    .banner::after { width: 440px; height: 440px; right: -90px; top: -265px; }
+    .content { padding: 0 clamp(22px, 5vw, 48px) clamp(24px, 5vw, 44px); }
+    .banner { isolation: isolate; }
+    .theme-wrap { width: calc(100% - 40px); margin: 16px auto 0; display: flex; justify-content: flex-end; position: relative; z-index: 1; }
+    button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 140ms ease;
+    }
+    button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    button:hover { filter: brightness(0.95); }
+    .theme-button { color: #fff; background: #ffffff18; border-color: #ffffff60; }
+    .theme-button:focus-visible { outline-color: #fff; }
+    .identity { margin-top: -36px; position: relative; }
+    .avatar {
+      display: grid;
+      place-items: center;
+      width: 76px;
+      height: 76px;
+      border: 4px solid var(--surface);
+      border-radius: 22px;
+      background: var(--badge);
+      color: var(--accent);
+      font-size: 1.65rem;
+      font-weight: 750;
+      letter-spacing: -0.05em;
+      transition: transform 220ms ease;
+    }
+    h1 { margin: 14px 0 2px; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.12; letter-spacing: -0.045em; }
+    .role { margin: 0; color: var(--accent); font-size: clamp(1.05rem, 2.5vw, 1.3rem); font-weight: 600; }
+    .description { margin: 20px 0 0; color: var(--muted); max-width: 70ch; }
+    .details {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 24px;
+      margin-top: 26px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+    }
+    h2 { font-size: 1.05rem; margin: 0 0 12px; letter-spacing: -0.015em; }
+    .skills { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+    .skills li {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 11px;
+      border-radius: 9px;
+      color: var(--accent);
+      background: var(--badge);
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+    .skills li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+    .email { display: block; color: var(--muted); overflow-wrap: anywhere; margin-bottom: 10px; }
+    .copy-button { background: var(--button); color: var(--button-text); border-color: transparent; }
+    .feedback { margin: 8px 0 0; color: var(--muted); font-size: 0.875rem; min-height: 1.4em; }
+    :root { --badge-hover: #d7e4ff; }
+    :root[data-theme="dark"] { --badge-hover: #374e75; }
+    button:active { transform: scale(0.97); }
+    .skills li:active { background: var(--badge-hover); }
+    @media (hover: hover) and (pointer: fine) {
+      .avatar:hover { transform: scale(1.05); }
+      .skills li:hover { background: var(--badge-hover); }
+    }
+    @media (max-width: 600px) {
+      .details { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+      .profile { border-radius: 20px; }
+      .banner { height: 100px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="profile">
+    <div class="banner">
+      <div class="theme-wrap">
+        <button class="theme-button" id="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+      </div>
+    </div>
+    <div class="content">
+      <header class="identity">
+        <div class="avatar" aria-hidden="true">VO</div>
+        <h1>Valentine Onyenwe</h1>
+        <p class="role">Full-Stack Software Engineer</p>
+      </header>
+      <p class="description">I’m a Full-Stack Software Engineer with a strong interest in building modern, scalable web applications and digital products. I work across frontend and backend development, using technologies such as JavaScript, TypeScript, React, Next.js, and Node.js, with experience in database integration, API development, and application architecture. I enjoy turning ideas into functional, user-focused solutions.</p>
+      <div class="details">
+        <section aria-labelledby="skills-heading">
+          <h2 id="skills-heading">Technical Skills</h2>
+          <ul class="skills">
+            <li>React</li>
+            <li>Next.js</li>
+            <li>TypeScript</li>
+          </ul>
+        </section>
+        <section aria-labelledby="contact-heading">
+          <h2 id="contact-heading">Contact</h2>
+          <span class="email" id="email">valibrwn@gmail.com</span>
+          <button class="copy-button" id="copy-email" type="button">Copy email</button>
+          <p class="feedback" id="copy-feedback" role="status" aria-live="polite"></p>
+        </section>
+      </div>
+    </div>
+  </main>
+  <script>
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeKey = 'valentine-profile-theme';
+
+    function applyTheme(theme) {
+      const dark = theme === 'dark';
+      root.dataset.theme = dark ? 'dark' : 'light';
+      themeToggle.setAttribute('aria-pressed', String(dark));
+    }
+
+    try {
+      const savedTheme = localStorage.getItem(themeKey);
+      if (savedTheme === 'dark' || savedTheme === 'light') applyTheme(savedTheme);
+    } catch (error) {
+      // Storage may be unavailable in some browser contexts.
+    }
+
+    themeToggle.addEventListener('click', () => {
+      const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(theme);
+      try { localStorage.setItem(themeKey, theme); } catch (error) {}
+    });
+
+    const email = document.getElementById('email');
+    const feedback = document.getElementById('copy-feedback');
+    document.getElementById('copy-email').addEventListener('click', async () => {
+      const address = email.textContent.trim();
+      let copied = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(address);
+          copied = true;
+        }
+      } catch (error) {}
+
+      if (!copied) {
+        const field = document.createElement('textarea');
+        field.value = address;
+        field.setAttribute('readonly', '');
+        field.style.position = 'fixed';
+        field.style.opacity = '0';
+        document.body.appendChild(field);
+        field.select();
+        try { copied = document.execCommand('copy'); } catch (error) {}
+        field.remove();
+      }
+      if (copied) {
+        feedback.textContent = 'Email copied to clipboard.';
+      } else {
+        const selection = window.getSelection();
+        if (selection) {
+          const range = document.createRange();
+          range.selectNodeContents(email);
+          selection.removeAllRanges();
+          selection.addRange(range);
+        }
+        feedback.textContent = 'Could not copy automatically. Select the email above and copy it manually.';
+      }
+    });
+  </script>
+</body>
+</html>
